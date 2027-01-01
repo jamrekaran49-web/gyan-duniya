@@ -4,351 +4,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Gyan Duniya - हिंदी ज्ञान का भंडार</title>
-<meta name="description" content="Gyan Duniya पर पढ़ें भारत का भूगोल, इतिहास, विज्ञान, सामान्य ज्ञान, नदियां, पर्वत और दुनिया की रोचक जानकारियां हिंदी में।">
-<meta name="keywords" content="Hindi Knowledge, भारत का भूगोल, इतिहास, विज्ञान, सामान्य ज्ञान, भारतीय राज्य, नदियां, पर्वत">
-<meta name="author" content="Gyan Duniya">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#10264c">
-
-<meta property="og:title" content="Gyan Duniya - ज्ञान की दुनिया">
-<meta property="og:description" content="हर दिन कुछ नया सीखें।">
-<meta property="og:type" content="website">
+<meta name="description" content="Gyan Duniya - भूगोल, इतिहास, विज्ञान और सामान्य ज्ञान हिंदी में।">
+<title>Gyan Duniya | ज्ञान की दुनिया</title>
 
 <style>
-:root{
- --navy:#10264c;
- --blue:#2459a8;
- --light:#edf3ff;
- --gold:#e8b94f;
- --text:#202b40;
- --muted:#69758a;
- --white:#fff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- font-family:Arial,"Noto Sans Devanagari",sans-serif;
- background:#f5f7fb;
- color:var(--text);
- line-height:1.75;
-}
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
- background:var(--navy);
- color:white;
- padding:15px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- position:sticky;
- top:0;
- z-index:100;
- box-shadow:0 3px 15px #0002;
-}
-.logo{
- font-size:23px;
- font-weight:800;
- color:white;
-}
-.logo span{color:var(--gold)}
-.logo small{
- display:block;
- font-size:10px;
- font-weight:normal;
- letter-spacing:2px;
- color:#d6e3fa;
-}
-.menu-btn{
- display:none;
- background:#29456f;
- color:white;
- border:0;
- padding:8px 13px;
- border-radius:7px;
- font-size:21px;
-}
-nav{display:flex;gap:18px;align-items:center}
-nav a{
- color:#e9f0ff;
- font-size:14px;
- font-weight:bold;
-}
-nav a:hover{color:var(--gold)}
-.hero{
- background:linear-gradient(120deg,#10264c,#2459a8);
- color:white;
- padding:65px 18px;
- text-align:center;
-}
-.hero h1{
- font-size:clamp(28px,5vw,46px);
- margin-bottom:12px;
-}
-.hero p{
- color:#e0eaff;
- font-size:17px;
- max-width:650px;
- margin:auto;
-}
-.hero-search{
- display:flex;
- max-width:600px;
- margin:25px auto 0;
- background:white;
- padding:6px;
- border-radius:12px;
-}
-.hero-search input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- padding:12px;
- border-radius:8px;
- color:#222;
-}
-.hero-search button{
- border:0;
- background:var(--gold);
- color:#172644;
- padding:10px 18px;
- border-radius:8px;
- font-weight:bold;
-}
-.container{
- max-width:1150px;
- margin:auto;
- padding:35px 18px;
-}
-.section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:20px;
-}
-.section-head h2{font-size:24px;color:var(--navy)}
-.section-head p{color:var(--muted);font-size:13px}
-.categories{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
-}
-.category{
- background:white;
- padding:22px 12px;
- text-align:center;
- border-radius:13px;
- border:1px solid #e8edf5;
- transition:.2s;
- cursor:pointer;
-}
-.category:hover{
- transform:translateY(-4px);
- border-color:var(--blue);
- box-shadow:0 6px 18px #10264c12;
-}
-.category .emoji{font-size:33px}
-.category h3{font-size:15px;color:var(--navy)}
-.category p{font-size:12px;color:var(--muted)}
-.ad-space{
- margin:28px 0;
- min-height:90px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- background:#edf0f5;
- border:1px dashed #aab5c5;
- border-radius:10px;
- color:#758096;
- font-size:13px;
- padding:15px;
-}
-.article-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
-}
-.article-card{
- background:white;
- border:1px solid #e8edf5;
- border-radius:13px;
- overflow:hidden;
- display:flex;
- flex-direction:column;
-}
-.article-icon{
- background:linear-gradient(135deg,#e3edff,#f5f8ff);
- padding:24px;
- text-align:center;
- font-size:45px;
-}
-.article-body{padding:18px;flex:1}
-.tag{
- display:inline-block;
- color:#2459a8;
- background:#eaf1ff;
- padding:3px 10px;
- border-radius:20px;
- font-size:11px;
- font-weight:bold;
-}
-.article-body h3{
- font-size:18px;
- color:var(--navy);
- margin:10px 0;
-}
-.article-body p{
- font-size:13px;
- color:var(--muted);
-}
-.read-btn{
- display:inline-block;
- margin-top:15px;
- border:0;
- background:var(--blue);
- color:white;
- padding:9px 16px;
- border-radius:7px;
- font-size:13px;
- font-weight:bold;
-}
-.read-btn:hover{background:var(--navy)}
-.page{display:none;min-height:65vh}
-.page.active{display:block}
-.page-title{
- background:linear-gradient(120deg,#10264c,#2459a8);
- color:white;
- padding:35px 18px;
- text-align:center;
-}
-.page-title h1{font-size:29px}
-.page-content{
- max-width:900px;
- margin:25px auto;
- padding:25px;
- background:white;
- border-radius:13px;
-}
-.page-content h2{
- color:var(--navy);
- margin:22px 0 10px;
-}
-.page-content p{margin:10px 0}
-.page-content ul{padding-left:25px}
-.article-detail{
- background:white;
- max-width:850px;
- margin:25px auto;
- padding:25px;
- border-radius:13px;
-}
-.article-detail h1{
- color:var(--navy);
- font-size:29px;
- margin:12px 0;
-}
-.article-detail p{margin:15px 0}
-.article-detail h2{color:var(--blue);margin-top:22px}
-.back-btn{
- background:#eaf1ff;
- border:0;
- padding:9px 15px;
- border-radius:8px;
- color:var(--blue);
- font-weight:bold;
-}
-.state-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
-.state{
- background:white;
- border:1px solid #e7ecf4;
- border-radius:9px;
- padding:14px 10px;
- text-align:center;
- font-weight:bold;
- font-size:14px;
-}
-.state span{display:block;font-size:23px}
-.search-result{
- margin:15px 0;
- color:var(--muted);
- font-size:14px;
-}
-.empty{
- text-align:center;
- padding:35px;
- background:white;
- border-radius:12px;
-}
-footer{
- background:#10264c;
- color:white;
- padding:40px 5% 20px;
- margin-top:30px;
-}
-.footer-grid{
- max-width:1100px;
- margin:auto;
- display:grid;
- grid-template-columns:2fr 1fr 1fr;
- gap:30px;
-}
-footer h3{color:var(--gold);margin-bottom:12px}
-footer p,footer a{
- color:#d3def0;
- font-size:13px;
-}
-footer a{display:block;margin:6px 0}
-.footer-bottom{
- text-align:center;
- border-top:1px solid #ffffff25;
- margin-top:25px;
- padding-top:18px;
- font-size:12px;
- color:#c3cee0;
-}
-.contact-email{
- display:inline-block;
- background:#eaf1ff;
- padding:10px 15px;
- border-radius:8px;
- color:#2459a8;
- overflow-wrap:anywhere;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f4f6fb;color:#17233e;line-height:1.7}
+header{background:#10264c;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#f5c451}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#f5c451}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:27px;cursor:pointer}
+.hero{background:linear-gradient(120deg,#10264c,#245da4);color:white;text-align:center;padding:75px 18px 85px}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 28px;color:#e1eaff}
+.search{max-width:650px;margin:auto;display:flex;background:white;padding:7px;border-radius:14px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:14px;font-size:17px}
+.search button{border:0;background:#f0bd43;color:#17233e;padding:12px 22px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+section{padding:55px 6%;scroll-margin-top:80px}
+.section-title{text-align:center;font-size:30px;margin-bottom:30px;color:#10264c}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #e4e8f0;border-radius:17px;padding:25px 18px;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 4px 14px #10264c0a}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #10264c18;border-color:#2a68ad}
+.card .emoji{font-size:48px;margin-bottom:8px}
+.card h3{font-size:22px;color:#10264c}
+.card p{color:#727d90;margin-top:5px}
+.info{background:#eaf1fc}
+.article-box{max-width:850px;margin:auto;background:white;padding:30px;border-radius:16px;box-shadow:0 4px 18px #0001}
+.article-box h2{color:#174e8d;margin-bottom:12px}
+.article-box p{margin:12px 0}
+.article-box ul{padding-left:24px}
+.article-box button{margin-top:20px;background:#174e8d;color:white;border:0;padding:11px 22px;border-radius:8px;cursor:pointer}
+.article-area{display:none}
+.article-area.show{display:block}
+.no-result{text-align:center;padding:25px;display:none;color:#a33}
+.about{max-width:850px;margin:auto;text-align:center;font-size:18px}
+footer{background:#10264c;color:white;text-align:center;padding:30px 15px}
+footer a{color:#f5c451;text-decoration:none}
+footer p{margin:7px}
 @media(max-width:750px){
- header{padding:12px 15px}
+ header{padding:13px 5%}
+ .logo{font-size:21px}
  .menu-btn{display:block}
- nav{
- display:none;
- position:absolute;
- top:65px;
- left:0;
- width:100%;
- background:#10264c;
- padding:20px;
- flex-direction:column;
- align-items:flex-start;
- gap:16px;
- }
+ nav{display:none;position:absolute;top:62px;left:0;width:100%;background:#10264c;padding:20px;flex-direction:column;align-items:flex-start}
  nav.open{display:flex}
- .categories{grid-template-columns:repeat(2,1fr)}
- .article-grid{grid-template-columns:1fr}
- .state-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:45px 15px}
- .hero-search button{padding:9px}
- .footer-grid{grid-template-columns:1fr}
- .page-content,.article-detail{margin:15px;padding:18px}
- .article-detail h1{font-size:24px}
+ .hero{padding:55px 15px 65px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:16px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:13px}
+ .card{padding:20px 10px}
+ .card h3{font-size:18px}
+ .card .emoji{font-size:38px}
+ section{padding:40px 5%}
+ .section-title{font-size:25px}
+ .article-box{padding:20px}
+}
+@media(max-width:390px){
+ .grid{grid-template-columns:1fr}
+ .search button{padding:10px;font-size:14px}
 }
 </style>
 </head>
@@ -356,382 +71,204 @@ footer a{display:block;margin:6px 0}
 <body>
 
 <header>
- <a href="#home" class="logo">
-  🌍 GYAN <span>DUNIYA</span>
-  <small>ज्ञान की दुनिया</small>
- </a>
-
- <button class="menu-btn" onclick="toggleMenu()" aria-label="मेन्यू खोलें">☰</button>
-
- <nav id="navigation">
-  <a href="#home" onclick="closeMenu()">Home</a>
-  <a href="#categories" onclick="closeMenu()">Categories</a>
-  <a href="#articles" onclick="closeMenu()">Articles</a>
-  <a href="#states" onclick="closeMenu()">भारत के राज्य</a>
-  <a href="#about" onclick="closeMenu()">About</a>
-  <a href="#contact" onclick="closeMenu()">Contact</a>
+ <div class="logo">🌍 GYAN <span>DUNIYA</span></div>
+ <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें">☰</button>
+ <nav id="nav">
+  <a href="#home">होम</a>
+  <a href="#categories">ज्ञान की श्रेणियां</a>
+  <a href="#facts">रोचक तथ्य</a>
+  <a href="#about">हमारे बारे में</a>
+  <a href="#contact">संपर्क</a>
  </nav>
 </header>
 
-<!-- HOME PAGE -->
-<section id="home" class="page active">
-
- <div class="hero">
-  <h1>🌍 ज्ञान की दुनिया में आपका स्वागत है</h1>
-  <p>हर दिन कुछ नया सीखें। भारत, इतिहास, विज्ञान और दुनिया की जानकारियां सरल हिंदी में पढ़ें।</p>
-
-  <div class="hero-search">
-   <input id="searchInput" placeholder="जैसे भारत, नर्मदा, विज्ञान..." oninput="searchArticles()">
-   <button onclick="searchArticles()">खोजें 🔍</button>
-  </div>
- </div>
-
- <main class="container">
-
-  <section id="categories">
-   <div class="section-head">
-    <h2>📚 ज्ञान की श्रेणियां</h2>
-   </div>
-
-   <div class="categories">
-    <div class="category" onclick="showCategory('भूगोल')">
-     <div class="emoji">🌍</div>
-     <h3>भूगोल</h3>
-     <p>पृथ्वी और भारत</p>
-    </div>
-    <div class="category" onclick="showCategory('इतिहास')">
-     <div class="emoji">🏛️</div>
-     <h3>इतिहास</h3>
-     <p>अतीत की कहानियां</p>
-    </div>
-    <div class="category" onclick="showCategory('विज्ञान')">
-     <div class="emoji">🔬</div>
-     <h3>विज्ञान</h3>
-     <p>नई खोज और तथ्य</p>
-    </div>
-    <div class="category" onclick="showCategory('सामान्य ज्ञान')">
-     <div class="emoji">📖</div>
-     <h3>सामान्य ज्ञान</h3>
-     <p>महत्वपूर्ण जानकारियां</p>
-    </div>
-    <div class="category" onclick="showCategory('रोचक तथ्य')">
-     <div class="emoji">💡</div>
-     <h3>रोचक तथ्य</h3>
-     <p>अनोखी बातें</p>
-    </div>
-    <div class="category" onclick="showCategory('भारत के राज्य')">
-     <div class="emoji">🇮🇳</div>
-     <h3>भारत के राज्य</h3>
-     <p>राज्यों का परिचय</p>
-    </div>
-    <div class="category" onclick="showCategory('नदियां और पर्वत')">
-     <div class="emoji">🏔️</div>
-     <h3>नदियां और पर्वत</h3>
-     <p>प्रकृति का संसार</p>
-    </div>
-    <div class="category" onclick="showCategory('विश्व का ज्ञान')">
-     <div class="emoji">🌐</div>
-     <h3>विश्व का ज्ञान</h3>
-     <p>दुनिया की जानकारी</p>
-    </div>
-   </div>
-  </section>
-
-  <div class="ad-space">
-   विज्ञापन क्षेत्र
-   <br>भविष्य में स्वीकृत विज्ञापन यहां लगाए जा सकते हैं।
-  </div>
-
-  <section id="articles">
-   <div class="section-head">
-    <h2>🔥 नई और महत्वपूर्ण जानकारियां</h2>
-    <p id="articleCount"></p>
-   </div>
-   <div class="article-grid" id="articleGrid"></div>
-  </section>
-
-  <section id="states" style="margin-top:40px">
-   <div class="section-head">
-    <h2>🇮🇳 भारत के 28 राज्य</h2>
-   </div>
-   <div class="state-grid" id="stateGrid"></div>
-   <p style="font-size:12px;color:#69758a;margin-top:12px">
-    भारत में 28 राज्य और 8 केंद्रशासित प्रदेश हैं।
-   </p>
-  </section>
-
- </main>
-</section>
-
-<!-- CATEGORY PAGE -->
-<section id="categoryPage" class="page">
- <div class="page-title">
-  <h1 id="categoryHeading">जानकारियां</h1>
-  <p>अपनी पसंद के विषय के बारे में पढ़ें।</p>
- </div>
- <div class="container">
-  <button class="back-btn" onclick="goHome()">← Home पर वापस</button>
-  <div class="article-grid" id="categoryGrid" style="margin-top:20px"></div>
+<main>
+<section class="hero" id="home">
+ <h1>🌍 ज्ञान की दुनिया में आपका स्वागत है</h1>
+ <p>हर दिन कुछ नया सीखें। भारत, इतिहास, विज्ञान और दुनिया की जानकारियां सरल हिंदी में पढ़ें।</p>
+ <div class="search">
+  <input id="searchInput" type="search" placeholder="जैसे भारत, नर्मदा, विज्ञान...">
+  <button id="searchBtn">खोजें 🔍</button>
  </div>
 </section>
 
-<!-- ARTICLE PAGE -->
-<section id="articlePage" class="page">
- <div class="article-detail">
-  <button class="back-btn" onclick="goBack()">← वापस जाएं</button>
+<section id="categories">
+ <h2 class="section-title">📚 ज्ञान की श्रेणियां</h2>
+ <div class="grid" id="categoryGrid">
+  <div class="card" data-article="geography"><div class="emoji">🌍</div><h3>भूगोल</h3><p>पृथ्वी और भारत</p></div>
+  <div class="card" data-article="history"><div class="emoji">🏛️</div><h3>इतिहास</h3><p>अतीत की कहानियां</p></div>
+  <div class="card" data-article="science"><div class="emoji">🔬</div><h3>विज्ञान</h3><p>विज्ञान की दुनिया</p></div>
+  <div class="card" data-article="gk"><div class="emoji">📖</div><h3>सामान्य ज्ञान</h3><p>महत्वपूर्ण जानकारियां</p></div>
+  <div class="card" data-article="india"><div class="emoji">🇮🇳</div><h3>भारत के राज्य</h3><p>राज्य और उनकी विशेषताएं</p></div>
+  <div class="card" data-article="rivers"><div class="emoji">🏞️</div><h3>नदियां और पर्वत</h3><p>प्रकृति का ज्ञान</p></div>
+  <div class="card" data-article="world"><div class="emoji">🌐</div><h3>विश्व का ज्ञान</h3><p>देश और महाद्वीप</p></div>
+  <div class="card" data-article="facts"><div class="emoji">💡</div><h3>रोचक तथ्य</h3><p>दुनिया की अनोखी बातें</p></div>
+  <div class="card" data-article="space"><div class="emoji">🚀</div><h3>अंतरिक्ष</h3><p>ग्रह और ब्रह्मांड</p></div>
+ </div>
+ <p class="no-result" id="noResult">इससे संबंधित कोई जानकारी नहीं मिली। दूसरा शब्द खोजें।</p>
+</section>
+
+<section class="info article-area" id="articleArea">
+ <div class="article-box">
+  <h2 id="articleTitle">जानकारी</h2>
   <div id="articleContent"></div>
-  <div class="ad-space">विज्ञापन क्षेत्र</div>
-  <p style="color:#69758a;font-size:12px">
-   जानकारी को प्रकाशित करने से पहले संबंधित आधिकारिक स्रोतों से सत्यापित करें।
-  </p>
-  <button class="read-btn" onclick="shareArticle()">📤 शेयर करें</button>
+  <button id="backBtn">← सभी श्रेणियों पर वापस जाएं</button>
  </div>
 </section>
 
-<!-- ABOUT PAGE -->
-<section id="about" class="page">
- <div class="page-title"><h1>हमारे बारे में</h1></div>
- <div class="page-content">
-  <h2>🌍 Gyan Duniya में आपका स्वागत है</h2>
-  <p>Gyan Duniya एक हिंदी ज्ञान मंच है। हमारा उद्देश्य भारत और दुनिया से जुड़ी उपयोगी जानकारियों को सरल भाषा में पाठकों तक पहुंचाना है।</p>
-
-  <h2>हम क्या प्रकाशित करते हैं?</h2>
-  <ul>
-   <li>भारत का भूगोल और प्राकृतिक संसाधन</li>
-   <li>भारत और विश्व का इतिहास</li>
-   <li>विज्ञान और तकनीक</li>
-   <li>सामान्य ज्ञान और रोचक तथ्य</li>
-   <li>भारत के राज्य, नदियां और पर्वत</li>
-   <li>दुनिया के देश और उनकी विशेषताएं</li>
-  </ul>
-
-  <h2>हमारा उद्देश्य</h2>
-  <p>हम चाहते हैं कि हर व्यक्ति आसानी से पढ़ सके, नई बातें सीख सके और अपने ज्ञान को बढ़ा सके।</p>
+<section class="info" id="facts">
+ <h2 class="section-title">💡 आज के रोचक तथ्य</h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">🌏</div><h3>पृथ्वी</h3><p>पृथ्वी सौरमंडल का सूर्य से तीसरा ग्रह है।</p></div>
+  <div class="card"><div class="emoji">🌊</div><h3>महासागर</h3><p>प्रशांत महासागर पृथ्वी का सबसे बड़ा महासागर है।</p></div>
+  <div class="card"><div class="emoji">🪐</div><h3>शनि</h3><p>शनि ग्रह अपने सुंदर छल्लों के लिए प्रसिद्ध है।</p></div>
  </div>
 </section>
 
-<!-- CONTACT PAGE -->
-<section id="contact" class="page">
- <div class="page-title"><h1>संपर्क करें</h1></div>
- <div class="page-content">
-  <h2>हमसे संपर्क करें</h2>
-  <p>वेबसाइट के बारे में सुझाव, सुधार या किसी जानकारी से जुड़ी बात बताने के लिए ईमेल करें।</p>
-  <p style="margin-top:20px">📧 हमारा ईमेल:</p>
-  <a class="contact-email" href="mailto:jamrekaran49@gmail.com">
-   jamrekaran49@gmail.com
-  </a>
-  <p style="margin-top:20px;font-size:13px;color:#69758a">
-   नोट: यह ईमेल वेबसाइट पर सार्वजनिक रूप से दिखाई देगा।
-  </p>
+<section id="about">
+ <h2 class="section-title">हमारे बारे में</h2>
+ <div class="about">
+  <p><b>Gyan Duniya</b> एक हिंदी ज्ञान वेबसाइट है। हमारा उद्देश्य भूगोल, इतिहास, विज्ञान, सामान्य ज्ञान और दुनिया की रोचक जानकारियां सरल भाषा में पाठकों तक पहुंचाना है।</p>
+  <p>यहां हर दिन कुछ नया सीखने और अपनी जानकारी बढ़ाने का अवसर मिलेगा।</p>
  </div>
 </section>
 
-<!-- PRIVACY POLICY -->
-<section id="privacy" class="page">
- <div class="page-title"><h1>Privacy Policy</h1></div>
- <div class="page-content">
-  <h2>गोपनीयता नीति</h2>
-  <p>Gyan Duniya पर आने वाले पाठकों की गोपनीयता हमारे लिए महत्वपूर्ण है।</p>
-  <h2>जानकारी का उपयोग</h2>
-  <p>जब आप हमसे ईमेल द्वारा संपर्क करते हैं, तो आपके द्वारा भेजी गई जानकारी का उपयोग आपके संदेश का जवाब देने के लिए किया जा सकता है।</p>
-  <h2>Cookies</h2>
-  <p>भविष्य में वेबसाइट पर उपयोग होने वाली कुछ सेवाएं कुकीज़ का उपयोग कर सकती हैं। उन सेवाओं की नीतियां भी लागू होंगी।</p>
-  <h2>विज्ञापन सेवाएं</h2>
-  <p>भविष्य में Google AdSense या अन्य विज्ञापन सेवाएं जोड़ी जा सकती हैं। उनके द्वारा डेटा और कुकीज़ का उपयोग उनकी अपनी नीतियों के अनुसार हो सकता है।</p>
-  <h2>संपर्क</h2>
-  <p>jamrekaran49@gmail.com</p>
-  <p><small>यह शुरुआती नीति है। वेबसाइट पर वास्तविक सेवाएं और डेटा संग्रह लागू करने से पहले इसे उनके अनुसार अपडेट करें।</small></p>
+<section class="info" id="contact">
+ <h2 class="section-title">📩 संपर्क करें</h2>
+ <div class="about">
+  <p>वेबसाइट से जुड़ी जानकारी, सुझाव या सुधार के लिए ईमेल करें।</p>
+  <p><b>ईमेल:</b> <a href="mailto:jamrekaran49@gmail.com">jamrekaran49@gmail.com</a></p>
  </div>
 </section>
-
-<!-- DISCLAIMER -->
-<section id="disclaimer" class="page">
- <div class="page-title"><h1>Disclaimer</h1></div>
- <div class="page-content">
-  <h2>अस्वीकरण</h2>
-  <p>Gyan Duniya पर प्रकाशित सामग्री सामान्य शैक्षणिक और जानकारी के उद्देश्य से दी जाती है।</p>
-  <p>हम जानकारी को उपयोगी और सही रखने का प्रयास करते हैं, लेकिन समय के साथ तथ्य और आंकड़े बदल सकते हैं। महत्वपूर्ण निर्णय लेने से पहले आधिकारिक स्रोतों से पुष्टि करें।</p>
-  <p>किसी जानकारी में त्रुटि मिलने पर कृपया हमें ईमेल करें।</p>
-  <p>संपर्क: jamrekaran49@gmail.com</p>
- </div>
-</section>
+</main>
 
 <footer>
- <div class="footer-grid">
-  <div>
-   <h3>🌍 Gyan Duniya</h3>
-   <p>ज्ञान की दुनिया में आपका स्वागत है। पढ़ें, सीखें और अपना ज्ञान बढ़ाएं।</p>
-  </div>
-  <div>
-   <h3>महत्वपूर्ण लिंक</h3>
-   <a href="#home">Home</a>
-   <a href="#about">About Us</a>
-   <a href="#contact">Contact Us</a>
-  </div>
-  <div>
-   <h3>नीतियां</h3>
-   <a href="#privacy">Privacy Policy</a>
-   <a href="#disclaimer">Disclaimer</a>
-  </div>
- </div>
- <div class="footer-bottom">
-  © 2027 Gyan Duniya. All Rights Reserved.
- </div>
+ <div class="logo">🌍 GYAN <span>DUNIYA</span></div>
+ <p>ज्ञान बांटें, ज्ञान बढ़ाएं।</p>
+ <p>© <span id="year"></span> Gyan Duniya. सभी अधिकार सुरक्षित।</p>
 </footer>
 
 <script>
+const articles = {
+ geography: {
+  title:"🌍 भारत का भूगोल",
+  content:`<p>भारत दक्षिण एशिया में स्थित एक विशाल देश है। इसका क्षेत्रफल लगभग 32.87 लाख वर्ग किलोमीटर है।</p>
+  <h3>भारत के भूगोल की मुख्य बातें</h3>
+  <ul><li>भारत के उत्तर में हिमालय पर्वत स्थित है।</li><li>दक्षिण में हिंद महासागर है।</li><li>भारत की प्रमुख नदियों में गंगा, यमुना, नर्मदा और गोदावरी शामिल हैं।</li><li>भारत में मैदान, पठार, रेगिस्तान और पर्वत सभी पाए जाते हैं।</li></ul>`
+ },
+ history: {
+  title:"🏛️ भारत का इतिहास",
+  content:`<p>भारत का इतिहास बहुत प्राचीन और विविधतापूर्ण है। यहां सिंधु घाटी सभ्यता, मौर्य साम्राज्य, गुप्त साम्राज्य और अनेक ऐतिहासिक राजवंशों का विकास हुआ।</p>
+  <h3>इतिहास के महत्वपूर्ण पड़ाव</h3>
+  <ul><li>सिंधु घाटी सभ्यता प्राचीन नगरीय सभ्यताओं में से एक थी।</li><li>सम्राट अशोक मौर्य वंश के प्रसिद्ध शासक थे।</li><li>1857 में भारत में एक बड़ा विद्रोह हुआ।</li><li>भारत 15 अगस्त 1947 को स्वतंत्र हुआ।</li></ul>`
+ },
+ science: {
+  title:"🔬 विज्ञान की दुनिया",
+  content:`<p>विज्ञान हमें प्रकृति, पदार्थ, ऊर्जा और ब्रह्मांड को समझने में मदद करता है।</p>
+  <h3>विज्ञान की प्रमुख शाखाएं</h3>
+  <ul><li>भौतिक विज्ञान - पदार्थ और ऊर्जा का अध्ययन।</li><li>रसायन विज्ञान - पदार्थों और उनके बदलावों का अध्ययन।</li><li>जीव विज्ञान - जीवों का अध्ययन।</li><li>खगोल विज्ञान - अंतरिक्ष और खगोलीय पिंडों का अध्ययन।</li></ul>`
+ },
+ gk: {
+  title:"📖 सामान्य ज्ञान",
+  content:`<h3>कुछ महत्वपूर्ण जानकारियां</h3>
+  <ul><li>भारत की राजधानी नई दिल्ली है।</li><li>भारत की मुद्रा भारतीय रुपया है।</li><li>भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।</li><li>भारत का राष्ट्रीय पशु बाघ है।</li><li>भारत का राष्ट्रीय पक्षी मोर है।</li></ul>`
+ },
+ india: {
+  title:"🇮🇳 भारत के राज्य",
+  content:`<p>भारत में 28 राज्य और 8 केंद्र शासित प्रदेश हैं।</p>
+  <h3>कुछ भारतीय राज्य और उनकी राजधानियां</h3>
+  <ul><li>मध्य प्रदेश - भोपाल</li><li>महाराष्ट्र - मुंबई</li><li>राजस्थान - जयपुर</li><li>उत्तर प्रदेश - लखनऊ</li><li>गुजरात - गांधीनगर</li><li>बिहार - पटना</li><li>केरल - तिरुवनंतपुरम</li><li>पंजाब - चंडीगढ़</li></ul>`
+ },
+ rivers: {
+  title:"🏞️ भारत की नदियां और पर्वत",
+  content:`<h3>भारत की प्रमुख नदियां</h3>
+  <ul><li>गंगा - भारत की प्रमुख नदी प्रणालियों में से एक।</li><li>यमुना - गंगा की प्रमुख सहायक नदी।</li><li>नर्मदा - मध्य भारत की प्रमुख पश्चिमवाहिनी नदी।</li><li>गोदावरी - प्रायद्वीपीय भारत की सबसे लंबी नदी।</li><li>कृष्णा - दक्षिण भारत की प्रमुख नदी।</li></ul>
+  <h3>प्रमुख पर्वत</h3><ul><li>हिमालय - उत्तर भारत में फैली विशाल पर्वत श्रृंखला।</li><li>अरावली - भारत की प्राचीन पर्वत श्रृंखलाओं में से एक।</li><li>पश्चिमी घाट - भारत के पश्चिमी तट के समानांतर स्थित पर्वत श्रृंखला।</li></ul>`
+ },
+ world: {
+  title:"🌐 विश्व का ज्ञान",
+  content:`<p>पृथ्वी पर सात महाद्वीप और पांच महासागर माने जाते हैं।</p>
+  <h3>सात महाद्वीप</h3>
+  <ul><li>एशिया</li><li>अफ्रीका</li><li>उत्तरी अमेरिका</li><li>दक्षिणी अमेरिका</li><li>अंटार्कटिका</li><li>यूरोप</li><li>ऑस्ट्रेलिया</li></ul>`
+ },
+ facts: {
+  title:"💡 रोचक तथ्य",
+  content:`<ul><li>ऑक्टोपस के तीन दिल होते हैं।</li><li>सूर्य एक तारा है।</li><li>पृथ्वी अपनी धुरी पर घूमती है।</li><li>मधुमक्खियां फूलों से पराग और मकरंद एकत्र करती हैं।</li><li>चंद्रमा पृथ्वी का प्राकृतिक उपग्रह है।</li></ul>`
+ },
+ space: {
+  title:"🚀 अंतरिक्ष की दुनिया",
+  content:`<p>अंतरिक्ष में ग्रह, तारे, उपग्रह, धूमकेतु और आकाशगंगाएं मौजूद हैं।</p>
+  <ul><li>हमारा सौरमंडल आकाशगंगा में स्थित है।</li><li>सौरमंडल में आठ ग्रह हैं।</li><li>बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।</li><li>चंद्रमा पृथ्वी का प्राकृतिक उपग्रह है।</li></ul>`
+ }
+};
 
-const articles=[
+const articleArea = document.getElementById("articleArea");
+const articleTitle = document.getElementById("articleTitle");
+const articleContent = document.getElementById("articleContent");
+const cards = document.querySelectorAll("[data-article]");
 
-{
-title:"भारत का भौगोलिक परिचय",
-category:"भूगोल",emoji:"🇮🇳",
-desc:"भारत की स्थिति, क्षेत्रफल और सीमाओं की जानकारी।",
-body:[
-["भारत कहां स्थित है?","भारत एशिया महाद्वीप के दक्षिणी भाग में स्थित है। इसके उत्तर में हिमालय पर्वत और दक्षिण में हिंद महासागर है।"],
-["क्षेत्रफल","भारत का क्षेत्रफल लगभग 32.87 लाख वर्ग किलोमीटर है। क्षेत्रफल के आधार पर यह विश्व का सातवां सबसे बड़ा देश है।"],
-["भौगोलिक विशेषता","भारत में पर्वत, मैदान, पठार, रेगिस्तान, तटीय क्षेत्र और द्वीप जैसे अनेक भौतिक प्रदेश पाए जाते हैं।"]
-]
-},
+function openArticle(key){
+ const article = articles[key];
+ if(!article) return;
+ articleTitle.textContent = article.title;
+ articleContent.innerHTML = article.content;
+ articleArea.classList.add("show");
+ articleArea.scrollIntoView({behavior:"smooth"});
+ document.getElementById("noResult").style.display="none";
+}
 
-{
-title:"नर्मदा नदी का पूरा परिचय",
-category:"नदियां और पर्वत",emoji:"🌊",
-desc:"उद्गम, लंबाई, सहायक नदियां और महत्व।",
-body:[
-["उद्गम","नर्मदा नदी का उद्गम मध्य प्रदेश के अमरकंटक क्षेत्र में स्थित नर्मदा कुंड से होता है।"],
-["लंबाई और प्रवाह","इसकी लंबाई लगभग 1,312 किलोमीटर है। यह मुख्य रूप से पश्चिम दिशा में बहती है और अरब सागर के खंभात की खाड़ी में मिलती है।"],
-["सहायक नदियां","तवा, शक्कर, दूधी, हिरन और बंजर इसकी प्रमुख सहायक नदियों में शामिल हैं।"],
-["महत्व","नर्मदा नदी मध्य प्रदेश और गुजरात के कई क्षेत्रों के लिए जल, सिंचाई और जलविद्युत का महत्वपूर्ण स्रोत है।"]
-]
-},
+cards.forEach(card=>{
+ card.addEventListener("click",()=>{
+  openArticle(card.dataset.article);
+ });
+});
 
-{
-title:"भारत की स्वतंत्रता का इतिहास",
-category:"इतिहास",emoji:"📜",
-desc:"स्वतंत्रता आंदोलन की महत्वपूर्ण घटनाएं।",
-body:[
-["1857 का विद्रोह","1857 का विद्रोह ब्रिटिश शासन के विरुद्ध एक महत्वपूर्ण व्यापक विद्रोह था।"],
-["राष्ट्रीय आंदोलन","भारतीय राष्ट्रीय कांग्रेस की स्थापना 1885 में हुई। इसके बाद स्वतंत्रता आंदोलन ने संगठित रूप लिया।"],
-["असहयोग आंदोलन","महात्मा गांधी के नेतृत्व में 1920 में असहयोग आंदोलन शुरू हुआ।"],
-["स्वतंत्रता","भारत 15 अगस्त 1947 को स्वतंत्र हुआ।"]
-]
-},
+document.getElementById("backBtn").addEventListener("click",()=>{
+ articleArea.classList.remove("show");
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+});
 
-{
-title:"सौरमंडल की जानकारी",
-category:"विज्ञान",emoji:"🪐",
-desc:"सूर्य, आठ ग्रह और अंतरिक्ष की दुनिया।",
-body:[
-["सौरमंडल क्या है?","सूर्य और उसके गुरुत्वाकर्षण से बंधे ग्रह, उपग्रह, क्षुद्रग्रह और अन्य पिंड मिलकर सौरमंडल बनाते हैं।"],
-["आठ ग्रह","बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण और वरुण हमारे सौरमंडल के आठ ग्रह हैं।"],
-["पृथ्वी","पृथ्वी सूर्य से तीसरा ग्रह है और अभी तक ज्ञात जीवन वाला एकमात्र ग्रह है।"]
-]
-},
+const searchInput=document.getElementById("searchInput");
+const searchBtn=document.getElementById("searchBtn");
 
-{
-title:"प्रकाश की गति कितनी है?",
-category:"रोचक तथ्य",emoji:"💡",
-desc:"प्रकाश की अद्भुत गति के बारे में जानें।",
-body:[
-["प्रकाश की गति","निर्वात में प्रकाश की गति लगभग 299,792 किलोमीटर प्रति सेकंड है।"],
-["इसका महत्व","प्रकाश की गति भौतिकी में एक महत्वपूर्ण प्राकृतिक स्थिरांक है। इसका उपयोग खगोल विज्ञान और आधुनिक विज्ञान में होता है।"]
-]
-},
+function searchKnowledge(){
+ const term=searchInput.value.trim().toLowerCase();
+ const noResult=document.getElementById("noResult");
+ articleArea.classList.remove("show");
 
-{
-title:"भारत के पड़ोसी देश",
-category:"सामान्य ज्ञान",emoji:"🌏",
-desc:"भारत के स्थल और समुद्री पड़ोसी।",
-body:[
-["स्थलीय पड़ोसी","भारत की सीमाएं पाकिस्तान, चीन, नेपाल, भूटान, बांग्लादेश और म्यांमार से मिलती हैं।"],
-["समुद्री पड़ोसी","श्रीलंका और मालदीव भारत के निकट समुद्री पड़ोसी देश हैं।"],
-["विशेषता","भारत दक्षिण एशिया का एक महत्वपूर्ण देश है और हिंद महासागर क्षेत्र में इसकी प्रमुख भौगोलिक स्थिति है।"]
-]
-},
+ if(!term){
+  document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+  return;
+ }
 
-{
-title:"हिमालय पर्वत की जानकारी",
-category:"नदियां और पर्वत",emoji:"🏔️",
-desc:"हिमालय की ऊंची चोटियां और महत्व।",
-body:[
-["स्थिति","हिमालय एशिया में स्थित एक विशाल पर्वत प्रणाली है। यह भारतीय उपमहाद्वीप के उत्तर में फैली हुई है।"],
-["निर्माण","भारतीय और यूरेशियाई भू-प्लेटों के टकराव से हिमालय का निर्माण हुआ।"],
-["महत्व","हिमालय अनेक नदियों का उद्गम क्षेत्र है और जलवायु पर महत्वपूर्ण प्रभाव डालता है।"],
-["प्रसिद्ध चोटी","माउंट एवरेस्ट विश्व की सबसे ऊंची पर्वत चोटी है।"]
-]
-},
+ let found=false;
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(term);
+  card.style.display=match?"block":"none";
+  if(match) found=true;
+ });
 
-{
-title:"मानव शरीर कैसे काम करता है?",
-category:"विज्ञान",emoji:"🧬",
-desc:"शरीर के प्रमुख अंगों का परिचय।",
-body:[
-["हृदय","हृदय रक्त को शरीर के विभिन्न हिस्सों तक पंप करता है।"],
-["फेफड़े","फेफड़े सांस लेने और ऑक्सीजन तथा कार्बन डाइऑक्साइड के आदान-प्रदान में मदद करते हैं।"],
-["मस्तिष्क","मस्तिष्क शरीर की गतिविधियों, सोच और याददाश्त को नियंत्रित करने में महत्वपूर्ण भूमिका निभाता है।"],
-["पाचन तंत्र","पाचन तंत्र भोजन को तोड़कर पोषक तत्वों के अवशोषण में मदद करता है।"]
-]
-},
+ noResult.style.display=found?"none":"block";
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+}
 
-{
-title:"भारत का संविधान",
-category:"सामान्य ज्ञान",emoji:"⚖️",
-desc:"भारतीय संविधान के बारे में महत्वपूर्ण जानकारी।",
-body:[
-["संविधान कब लागू हुआ?","भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"],
-["संविधान सभा","संविधान सभा ने लंबे विचार-विमर्श के बाद संविधान तैयार किया।"],
-["महत्व","संविधान देश की शासन व्यवस्था, नागरिक अधिकारों और संस्थाओं के कार्यों का आधार है।"]
-]
-},
+searchBtn.addEventListener("click",searchKnowledge);
+searchInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter") searchKnowledge();
+});
 
-{
-title:"विश्व के सात महाद्वीप",
-category:"विश्व का ज्ञान",emoji:"🌐",
-desc:"सात महाद्वीपों के नाम और परिचय।",
-body:[
-["महाद्वीप क्या है?","महाद्वीप पृथ्वी के बड़े भूभाग होते हैं।"],
-["सात महाद्वीप","एशिया, अफ्रीका, उत्तर अमेरिका, दक्षिण अमेरिका, अंटार्कटिका, यूरोप और ऑस्ट्रेलिया सात महाद्वीप हैं।"],
-["एशिया","एशिया क्षेत्रफल और जनसंख्या दोनों की दृष्टि से सबसे बड़ा महाद्वीप है।"]
-]
-},
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("nav").classList.toggle("open");
+});
 
-{
-title:"ताजमहल का इतिहास",
-category:"इतिहास",emoji:"🏛️",
-desc:"आगरा के प्रसिद्ध ऐतिहासिक स्मारक की कहानी।",
-body:[
-["निर्माण","ताजमहल का निर्माण मुगल सम्राट शाहजहां ने अपनी पत्नी मुमताज महल की स्मृति में करवाया था।"],
-["स्थान","यह उत्तर प्रदेश के आगरा शहर में यमुना नदी के किनारे स्थित है।"],
-["विशेषता","ताजमहल अपनी सफेद संगमरमर की वास्तुकला और सुंदर नक्काशी के लिए विश्व प्रसिद्ध है।"]
-]
-},
+document.querySelectorAll("#nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
 
-{
-title:"पृथ्वी और उसका वातावरण",
-category:"विज्ञान",emoji:"🌎",
-desc:"पृथ्वी पर जीवन के लिए वातावरण क्यों जरूरी है?",
-body:[
-["वातावरण","पृथ्वी के चारों ओर गैसों की परत को वातावरण कहते हैं।"],
-["संरचना","वातावरण में मुख्य रूप से नाइट्रोजन और ऑक्सीजन होती हैं।"],
-["महत्व","वातावरण सांस लेने, मौसम और तापमान के संतुलन में महत्वपूर्ण भूमिका निभाता है।"]
-]
-},
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 
-{
-title:"भारत का थार मरुस्थल",
-category:"भूगोल",emoji:"🏜️",
-desc:"रेगिस्तान की जलवायु और भौगोलिक विशेषताएं।",
-body:[
-["स्थिति","थार मरुस्थल मुख्य रूप से राजस्थान में स्थित है और पाकिस्तान तक फैला हुआ है।"],
-["जलवायु","यहां वर्षा कम होती है और तापमान में काफी अंतर पाया जा सकता है।"],
-["जीवन","यहां के लोगों ने स्थानीय परिस्थितियों के अनुसार जल संरक्षण और जीवन के तरीके विकसित किए हैं।"]
-]
-},
-
-{
-title:"समुद्र और महासागर में अंतर",
-category:"भूगोल",emoji:"🌊",
-desc:"पृथ्वी के विशाल जल क्षेत्रों को समझें।",
-body:[
-
+</body>
+</html>
