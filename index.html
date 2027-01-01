@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gyan Duniya - हिंदी में ज्ञान, विज्ञान, इतिहास और भूगोल।">
+<title>Gyan Duniya - ज्ञान की दुनिया</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f3f5fa;
+color:#20243a;
+line-height:1.7;
+}
+header{
+background:linear-gradient(135deg,#10275b,#397bd9);
+color:white;
+text-align:center;
+padding:30px 15px;
+}
+header h1{font-size:30px}
+header p{color:#dceaff}
+nav{
+background:white;
+display:flex;
+justify-content:center;
+gap:20px;
+padding:14px;
+position:sticky;
+top:0;
+box-shadow:0 2px 8px #0001;
+z-index:10;
+}
+nav a{
+text-decoration:none;
+color:#214b91;
+font-weight:bold;
+}
+.container{
+max-width:950px;
+margin:auto;
+padding:18px;
+}
+.hero{
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+margin-bottom:20px;
+}
+.hero h2{color:#2459ae}
+.search{
+width:100%;
+padding:14px;
+border:1px solid #ccd3e0;
+border-radius:10px;
+margin-top:15px;
+font-size:16px;
+}
+.categories{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding:15px 0;
+}
+.categories button{
+padding:10px 15px;
+border:0;
+border-radius:20px;
+background:#e0eaff;
+color:#2459ae;
+white-space:nowrap;
+font-weight:bold;
+}
+.categories button.active{
+background:#2459ae;
+color:white;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:15px;
+}
+.card{
+background:white;
+padding:18px;
+border-radius:14px;
+box-shadow:0 3px 12px #0001;
+}
+.emoji{font-size:32px}
+.card h3{
+color:#2459ae;
+margin:8px 0;
+}
+.card p{color:#626b7b;font-size:14px}
+.card button,.back{
+background:#2459ae;
+color:white;
+padding:10px 16px;
+border:0;
+border-radius:8px;
+margin-top:12px;
+}
+.ad-slot{
+background:#eee;
+border:1px dashed #aaa;
+padding:22px;
+text-align:center;
+margin:25px 0;
+color:#777;
+border-radius:8px;
+}
+.article{
+display:none;
+background:white;
+padding:22px;
+border-radius:14px;
+margin-top:20px;
+}
+.article h2{color:#2459ae}
+.article p{margin-top:12px}
+footer{
+background:#152b63;
+color:white;
+text-align:center;
+padding:30px 15px;
+margin-top:30px;
+}
+footer a{color:white}
+@media(max-width:550px){
+.grid{grid-template-columns:1fr}
+header h1{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌍 Gyan Duniya</h1>
+<p>ज्ञान की दुनिया में आपका स्वागत है</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#knowledge">Knowledge</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<main class="container" id="home">
+
+<section class="hero">
+<h2>हर दिन कुछ नया सीखें!</h2>
+<p>भारत, विज्ञान, इतिहास और दुनिया की रोचक जानकारियां।</p>
+<input class="search" id="search"
+placeholder="जानकारी खोजें..."
+oninput="renderCards()">
+</section>
+
+<h2 id="knowledge">📚 हमारी जानकारियां</h2>
+
+<div class="categories">
+<button class="active" onclick="setCategory('सभी',this)">सभी</button>
+<button onclick="setCategory('भूगोल',this)">भूगोल</button>
+<button onclick="setCategory('इतिहास',this)">इतिहास</button>
+<button onclick="setCategory('विज्ञान',this)">विज्ञान</button>
+<button onclick="setCategory('रोचक तथ्य',this)">रोचक तथ्य</button>
+</div>
+
+<div class="ad-slot">
+विज्ञापन स्थान
+<br>यहां भविष्य में AdSense विज्ञापन लगाए जा सकते हैं।
+</div>
+
+<div class="grid" id="cards"></div>
+
+<section class="article" id="article">
+<button class="back" onclick="closeArticle()">← वापस जाएं</button>
+<div id="articleContent"></div>
+</section>
+
+<section class="hero" id="about" style="margin-top:30px">
+<h2>हमारे बारे में</h2>
+<p>Gyan Duniya एक हिंदी ज्ञान वेबसाइट है।
+यहां आपको भारत का भूगोल, इतिहास, विज्ञान
+और रोचक जानकारियां सरल भाषा में मिलेंगी।</p>
+</section>
+
+<section class="hero" id="contact">
+<h2>संपर्क करें</h2>
+<p>ईमेल: your-email@example.com</p>
+<p>यहां अपना संपर्क ईमेल डालें।</p>
+</section>
+
+</main>
+
+<footer>
+<h2>🌍 Gyan Duniya</h2>
+<p>सीखते रहिए और आगे बढ़ते रहिए।</p>
+<p>© 2027 Gyan Duniya</p>
+</footer>
+
+<script>
+const articles=[
+{
+title:"भारत का भौगोलिक आकार",
+category:"भूगोल",
+emoji:"🇮🇳",
+desc:"भारत के क्षेत्रफल और भौगोलिक स्थिति की जानकारी।",
+body:"भारत एशिया महाद्वीप के दक्षिणी भाग में स्थित है। इसका क्षेत्रफल लगभग 32.87 लाख वर्ग किलोमीटर है। क्षेत्रफल के आधार पर भारत दुनिया का सातवां सबसे बड़ा देश है। भारत के उत्तर में हिमालय और दक्षिण में हिंद महासागर स्थित है।"
+},
+{
+title:"नर्मदा नदी",
+category:"भूगोल",
+emoji:"🌊",
+desc:"नर्मदा नदी की लंबाई और उद्गम जानें।",
+body:"नर्मदा नदी का उद्गम मध्य प्रदेश के अमरकंटक से होता है। यह पश्चिम दिशा में बहती हुई अरब सागर में मिलती है। इसकी लंबाई लगभग 1,312 किलोमीटर है।"
+},
+{
+title:"भारत की स्वतंत्रता",
+category:"इतिहास",
+emoji:"📜",
+desc:"भारत को आजादी कब मिली?",
+body:"भारत 15 अगस्त 1947 को ब्रिटिश शासन से स्वतंत्र हुआ। स्वतंत्रता आंदोलन में अनेक नेताओं, क्रांतिकारियों और आम नागरिकों का महत्वपूर्ण योगदान था।"
+},
+{
+title:"सौरमंडल",
+category:"विज्ञान",
+emoji:"🪐",
+desc:"सूर्य और आठ ग्रहों के बारे में जानें।",
+body:"हमारे सौरमंडल में सूर्य और उसके चारों ओर घूमने वाले आठ ग्रह शामिल हैं। पृथ्वी सूर्य से तीसरा ग्रह है। सूर्य सौरमंडल का केंद्र है।"
+},
+{
+title:"प्रकाश की गति",
+category:"रोचक तथ्य",
+emoji:"💡",
+desc:"प्रकाश कितनी तेजी से चलता है?",
+body:"निर्वात में प्रकाश की गति लगभग 299,792 किलोमीटर प्रति सेकंड होती है। यह प्रकृति में ज्ञात सबसे तेज गति है।"
+},
+{
+title:"भारत के पड़ोसी देश",
+category:"भूगोल",
+emoji:"🗺️",
+desc:"भारत के पड़ोसी देशों की जानकारी।",
+body:"भारत के पड़ोसी देशों में पाकिस्तान, चीन, नेपाल, भूटान, बांग्लादेश और म्यांमार शामिल हैं। श्रीलंका और मालदीव भारत के समुद्री पड़ोसी हैं।"
+},
+{
+title:"मानव शरीर",
+category:"विज्ञान",
+emoji:"🧬",
+desc:"मानव शरीर के बारे में रोचक जानकारी।",
+body:"मानव शरीर अनेक अंगों और अंग-प्रणालियों से मिलकर बना है। हृदय रक्त को पूरे शरीर में पहुंचाने में मदद करता है और फेफड़े सांस लेने में सहायता करते हैं।"
+},
+{
+title:"ताजमहल",
+category:"इतिहास",
+emoji:"🏛️",
+desc:"भारत की प्रसिद्ध ऐतिहासिक इमारत।",
+body:"ताजमहल उत्तर प्रदेश के आगरा शहर में स्थित है। इसका निर्माण मुगल सम्राट शाहजहां ने करवाया था। यह विश्व प्रसिद्ध ऐतिहासिक स्मारक है।"
+}
+];
+
+let selected="सभी";
+
+function renderCards(){
+const query=document.getElementById("search").value.toLowerCase();
+
+const filtered=articles.filter(a=>
+(selected==="सभी"||a.category===selected)&&
+(a.title.toLowerCase().includes(query)||
+a.desc.toLowerCase().includes(query)||
+a.category.toLowerCase().includes(query))
+);
+
+document.getElementById("cards").innerHTML=
+filtered.map(a=>`
+<div class="card">
+<div class="emoji">${a.emoji}</div>
+<h3>${a.title}</h3>
+<p>${a.desc}</p>
+<button onclick="openArticle(${articles.indexOf(a)})">
+पूरा पढ़ें →
+</button>
+</div>
+`).join("")||"<p>कोई जानकारी नहीं मिली।</p>";
+}
+
+function setCategory(category,button){
+selected=category;
+document.querySelectorAll(".categories button")
+.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderCards();
+}
+
+function openArticle(index){
+const a=articles[index];
+document.getElementById("articleContent").innerHTML=
+`<h2>${a.emoji} ${a.title}</h2><p>${a.body}</p>`;
+document.getElementById("article").style.display="block";
+document.getElementById("article").scrollIntoView();
+}
+
+function closeArticle(){
+document.getElementById("article").style.display="none";
+document.getElementById("knowledge").scrollIntoView();
+}
+
+renderCards();
+</script>
+
+</body>
+</html>
+
